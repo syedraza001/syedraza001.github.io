@@ -1,839 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syed Hashim Raza | AI & Software Engineering Portfolio</title>
-    <style>
-        :root {
-            --color-white: rgba(255, 255, 255, 1);
-            --color-black: rgba(0, 0, 0, 1);
-            --color-cream-50: rgba(252, 252, 249, 1);
-            --color-gray-200: rgba(245, 245, 245, 1);
-            --color-gray-300: rgba(167, 169, 169, 1);
-            --color-gray-400: rgba(119, 124, 124, 1);
-            --color-slate-500: rgba(98, 108, 113, 1);
-            --color-charcoal-700: rgba(31, 33, 33, 1);
-            --color-charcoal-800: rgba(38, 40, 40, 1);
-            --color-slate-900: rgba(19, 52, 59, 1);
-            --color-teal-300: rgba(50, 184, 198, 1);
-            --color-teal-400: rgba(45, 166, 178, 1);
-            --color-teal-500: rgba(33, 128, 141, 1);
-            --color-teal-600: rgba(29, 116, 128, 1);
-
-            --color-background: var(--color-charcoal-700);
-            --color-surface: var(--color-charcoal-800);
-            --color-text: var(--color-gray-200);
-            --color-text-secondary: rgba(167, 169, 169, 0.7);
-            --color-primary: var(--color-teal-300);
-            --color-primary-hover: var(--color-teal-400);
-
-            --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --space-8: 8px;
-            --space-12: 12px;
-            --space-16: 16px;
-            --space-24: 24px;
-            --space-32: 32px;
-            --space-48: 48px;
-            --space-64: 64px;
-            --radius-base: 8px;
-            --radius-lg: 12px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--color-background);
-            color: var(--color-text);
-            font-family: var(--font-family-base);
-            line-height: 1.6;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(31, 33, 33, 0.98);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(50, 184, 198, 0.2);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            list-style: none;
-            padding: 0;
-            max-width: 1200px;
-            margin: 0 auto;
-            flex-wrap: wrap;
-            gap: var(--space-8);
-        }
-
-        nav a {
-            color: var(--color-text);
-            text-decoration: none;
-            padding: var(--space-16) var(--space-24);
-            transition: all 0.3s ease;
-            font-weight: 500;
-            font-size: 0.95rem;
-            border-radius: var(--radius-base);
-            position: relative;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--color-primary);
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--color-primary);
-            background: rgba(50, 184, 198, 0.1);
-        }
-
-        nav a:hover::after {
-            width: 60%;
-        }
-
-        header {
-            padding: calc(var(--space-64) + 60px) var(--space-24) var(--space-64);
-            text-align: center;
-            max-width: 1000px;
-            margin: 0 auto;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            margin-bottom: var(--space-16);
-            color: var(--color-primary);
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .subtitle {
-            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-            color: var(--color-text-secondary);
-            margin-bottom: var(--space-32);
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
-        .hero-description {
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            max-width: 700px;
-            margin: 0 auto var(--space-48);
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: var(--space-16);
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease-out 0.6s both;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            padding: var(--space-12) var(--space-32);
-            border-radius: var(--radius-base);
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--color-primary);
-            color: var(--color-slate-900);
-        }
-
-        .btn-primary:hover {
-            background: var(--color-primary-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid var(--color-primary);
-            color: var(--color-primary);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(50, 184, 198, 0.1);
-            transform: translateY(-2px);
-        }
-
-        section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: var(--space-64) var(--space-24);
-        }
-
-        section h2 {
-            font-size: clamp(2rem, 4vw, 2.5rem);
-            margin-bottom: var(--space-48);
-            text-align: center;
-            color: var(--color-primary);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--space-24);
-        }
-
-        .card {
-            background: var(--color-surface);
-            padding: var(--space-32);
-            border-radius: var(--radius-lg);
-            border: 1px solid rgba(119, 124, 124, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--color-primary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .card h3 {
-            color: var(--color-primary);
-            margin-bottom: var(--space-12);
-            font-size: 1.5rem;
-        }
-
-        .card p {
-            color: var(--color-text-secondary);
-            margin-bottom: var(--space-16);
-        }
-
-        .tag {
-            display: inline-block;
-            background: rgba(50, 184, 198, 0.1);
-            color: var(--color-primary);
-            padding: 0.3rem 0.8rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            margin: 0.25rem 0.25rem 0 0;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--space-24);
-            margin-top: var(--space-32);
-        }
-
-        .skill-category h3 {
-            color: var(--color-primary);
-            margin-bottom: var(--space-16);
-            font-size: 1.3rem;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-8);
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: var(--space-48);
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--color-primary);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: var(--space-48);
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -54px;
-            top: 0;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--color-primary);
-            border: 3px solid var(--color-background);
-        }
-
-        .timeline-item h3 {
-            color: var(--color-primary);
-            margin-bottom: var(--space-8);
-        }
-
-        .timeline-item .date {
-            color: var(--color-text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: var(--space-8);
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: var(--space-32);
-            flex-wrap: wrap;
-            margin-top: var(--space-32);
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: var(--space-8);
-            color: var(--color-text);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-item:hover {
-            color: var(--color-primary);
-        }
-
-        footer {
-            text-align: center;
-            padding: var(--space-48) var(--space-24);
-            background: var(--color-surface);
-            color: var(--color-text-secondary);
-            margin-top: var(--space-64);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .mobile-menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--color-text);
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: var(--space-12);
-            position: absolute;
-            right: var(--space-24);
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                padding: var(--space-8) 0;
-            }
-
-            .mobile-menu-toggle {
-                display: block;
-            }
-
-            nav ul {
-                flex-direction: column;
-                align-items: stretch;
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.3s ease;
-                gap: 0;
-            }
-
-            nav ul.active {
-                max-height: 400px;
-            }
-
-            nav a {
-                padding: var(--space-16);
-                border-bottom: 1px solid rgba(119, 124, 124, 0.2);
-            }
-
-            nav a::after {
-                display: none;
-            }
-
-            .timeline {
-                padding-left: var(--space-32);
-            }
-
-            .timeline-item::before {
-                left: -38px;
-            }
-        }
-
-        .project-link {
-            color: var(--color-primary);
-            text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-top: var(--space-8);
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        #about {
-            background: var(--color-surface);
-            padding: var(--space-64) var(--space-24);
-            margin: 0;
-            max-width: 100%;
-        }
-
-        #about .content-wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-content p {
-            font-size: 1.1rem;
-            margin-bottom: var(--space-24);
-            color: var(--color-text);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--space-32);
-            margin-top: var(--space-48);
-        }
-
-        .stat-card {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: bold;
-            color: var(--color-primary);
-            display: block;
-        }
-
-        .stat-label {
-            color: var(--color-text-secondary);
-            font-size: 1rem;
-            margin-top: var(--space-8);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Hashim Raza | IT &amp; Operations Manager</title>
+<meta name="claude:search" content="Personal portfolio of Syed Hashim Raza, IT and Operations Manager in Manchester. Shows the staff rota and compliance software he built with screenshots, a try-it assignment checker, other projects, and a career timeline drawn as a rota.">
+<meta name="description" content="IT and Operations Manager in Manchester. I work with clients, manage staff issues, and built the software a facilities management company runs on.">
+<meta property="og:title" content="Syed Hashim Raza | IT &amp; Operations Manager">
+<meta property="og:description" content="I run the operation, and I built the software behind it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syedraza001.github.io/">
+<meta property="og:image" content="https://syedraza001.github.io/assets/share.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Fira;font-weight:400;src:url(assets/fira-400.woff) format("woff");font-display:swap}
+@font-face{font-family:Fira;font-weight:500;src:url(assets/fira-500.woff) format("woff");font-display:swap}
+@font-face{font-family:Fira;font-weight:600;src:url(assets/fira-600.woff) format("woff");font-display:swap}
+@font-face{font-family:Fira;font-weight:800;src:url(assets/fira-800.woff) format("woff");font-display:swap}
+/* Day shift = yellow, night shift = navy, same as the rota in the app */
+:root{color-scheme:light;--day:#ffd257;--day-pale:#fff1c4;--night:#0f2142;--night-2:#1d3868;--blue:#1f4fd8;--gap:#c62f42;--ok:#146c43;--paper:#fff;--line:#d5dbe6;--soft:#54617a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--night);font:400 17px/1.6 Fira,"Fira Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.015em}
+h3{font-size:22px;line-height:1.25}
+p{margin:0;max-width:66ch}
+a{color:inherit;text-underline-offset:4px}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--night);color:#fff;border:2px solid var(--night)}
+.btn.line{background:transparent;color:var(--night)}
+.pad{padding-block:clamp(64px,9vw,112px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-<nav>
-    <button class="mobile-menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
-    <ul id="navMenu">
-        <li><a href="#home" onclick="closeMenu()">Home</a></li>
-        <li><a href="#about" onclick="closeMenu()">About</a></li>
-        <li><a href="#education" onclick="closeMenu()">Education</a></li>
-        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
-        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
-        <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
-        <li><a href="#certifications" onclick="closeMenu()">Certifications</a></li>
-        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-    </ul>
-</nav>
-
-<header id="home">
-    <h1>Syed Hashim Raza</h1>
-    <p class="subtitle">AI for Business MSc | Software Engineer | Cyber Security Specialist</p>
-    <p class="hero-description">
-        A Software Engineering graduate and current AI for Business specialist with UK ENIC-verified degree comparability (RQF Level 6). 
-        Combining deep technical roots in software architecture with a modern focus on the strategic application of Artificial Intelligence. 
-        OCS Star Award recipient with proven expertise in system administration and cyber security.
-    </p>
-    <div class="cta-buttons">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="https://www.linkedin.com/in/syedraza001/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Connect on LinkedIn</a>
+<style>
+.hero{background:var(--day);overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px;padding-block:18px}
+.nav b{font-weight:800;font-size:19px}
+.nav div{display:flex;flex-wrap:wrap;gap:0 24px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+.nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(28px,5vw,60px) 44px}
+.intro h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.025em;line-height:1}
+.intro p{font-size:19px;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.screen{position:relative;height:clamp(190px,46vw,560px)}
+.screen img{position:absolute;inset:0 0 auto 0;width:100%;height:auto;border-radius:12px 12px 0 0;border:1px solid var(--night);border-bottom:0}
+.skyline{background:var(--night)}
+@media(max-width:480px){.nav div{gap:0 15px}.nav a{font-size:16px}}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top">
+  <nav class="wrap nav" aria-label="Main">
+    <b>Syed Hashim Raza</b>
+    <div><a href="#software">Software</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="wrap intro">
+    <h1>I run the operation, and I built the software behind it.</h1>
+    <div>
+      <p>I'm an IT &amp; Operations Manager in Manchester. I work for a UK facilities management company, where I meet clients, find out what they need and sort out the problems. I also made the system it all runs through.</p>
+      <div class="acts"><a class="btn" href="#software">See the software</a><a class="btn line" href="https://www.linkedin.com/in/syedraza001/" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
+  </div>
+  <div class="wrap screen"><img src="assets/dashboard.webp" width="2016" height="1260" alt="The Today screen of the operations app: positions filled today, officers on shift by hour, and licences running out"></div>
 </header>
 
-<section id="about">
-    <div class="content-wrapper">
-        <h2>About Me</h2>
-        <div class="about-content">
-            <p>
-                I'm a Manchester-based professional with a unique blend of software engineering, cybersecurity, and AI business strategy expertise. 
-                Currently pursuing an MSc in Artificial Intelligence for Business at the University of Law, I'm focused on understanding how AI 
-                technologies can transform business operations and digital economies.
-            </p>
-            <p>
-                My background includes practical UK experience as a Cluster Relief Security Officer at OCS, where I was awarded the OCS Star Award 
-                for exceptional vigilance and quick response during a high-priority security incident. I've successfully liaised with law enforcement 
-                and emergency services, providing detailed incident reports and high-quality CCTV evidence for investigations.
-            </p>
-            <p>
-                My dissertation research explores the future of freelancing in Pakistan, analyzing AI's impact on the gig economy and digital workforce—a 
-                topic that combines my technical knowledge with real-world economic implications.
-            </p>
-        </div>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <span class="stat-number">3</span>
-                <span class="stat-label">Advanced Degrees</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number">3+</span>
-                <span class="stat-label">Years UK Experience</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number">5</span>
-                <span class="stat-label">Years IT Experience</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number">5</span>
-                <span class="stat-label">Certifications</span>
-            </div>
-        </div>
+<style>
+.soft{background:var(--night);color:#fff}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:44px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:8px;border:1.5px solid #5d76a6;background:transparent;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--day);border-color:var(--day);color:var(--night)}
+.view{margin:0}
+.view img{width:100%;height:auto;border-radius:10px}
+.view figcaption{margin-top:16px;min-height:3.2em;max-width:70ch;color:#d4ddf0}
+.flow{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.flow li{border-top:4px solid var(--day);padding:18px 20px 0 0;position:relative}
+.flow li::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--day)}
+.flow b{display:block;font-size:19px}
+.flow span{color:#d4ddf0;font-size:16px;line-height:1.45;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:56px;color:#d4ddf0;font-size:16px}
+.facts b{display:block;color:#fff;font-size:19px;margin-bottom:4px}
+.note{margin-top:6px;max-width:none;font-size:15px;color:#a9b8d6}
+@media(max-width:860px){.lead,.facts{grid-template-columns:minmax(0,1fr)}
+.flow{grid-template-columns:minmax(0,1fr)}.flow li{border-top:0;border-left:4px solid var(--day);padding:0 0 22px 22px}.flow li::before{top:4px;left:-10px}}
+</style>
+<section class="soft pad" id="software">
+  <div class="wrap">
+    <div class="lead">
+      <h2>One place for rotas, licences and hours</h2>
+      <p>Rotas tend to end up scattered across spreadsheets and phone messages. This puts staff, sites, SIA licences, shifts and attendance in one app, so gaps show up before the shift starts.</p>
     </div>
+    <div class="tabs" role="tablist" aria-label="App screens">
+      <button role="tab" id="t0" aria-controls="view" aria-selected="true">Weekly rota</button>
+      <button role="tab" id="t1" aria-controls="view" aria-selected="false" tabindex="-1">Today</button>
+      <button role="tab" id="t2" aria-controls="view" aria-selected="false" tabindex="-1">Staff</button>
+      <button role="tab" id="t3" aria-controls="view" aria-selected="false" tabindex="-1">Attendance</button>
+    </div>
+    <figure class="view" id="view" role="tabpanel" aria-labelledby="t0">
+      <img id="shot" src="assets/roster.webp" width="2016" height="1260" alt="Weekly rota with yellow day shifts, navy night shifts and red vacant slots">
+      <figcaption id="cap">Day shifts are sunlit, night shifts are moonlit, and anything red still needs an officer. One click writes the message to send out for cover.</figcaption>
+    </figure>
+    <p class="note">These are real screens from the app. The people, sites and shifts in them are made up.</p>
+    <ol class="flow">
+      <li><b>Plan</b><span>Build the week by site, or copy a shift across days</span></li>
+      <li><b>Check</b><span>Licence, right to work, clashes and rest</span></li>
+      <li><b>Record</b><span>Actual start and finish times</span></li>
+      <li><b>Approve</b><span>Finished shifts queue up for sign-off</span></li>
+      <li><b>Report</b><span>Timesheets, client reports and CSV files</span></li>
+    </ol>
+    <div class="facts">
+      <p><b>Built with</b>Python, SQLite and plain JavaScript. No paid services, and it works with no internet.</p>
+      <p><b>Tested</b>Over 300 automated tests, plus browser checks with up to 300 staff loaded. Backups run daily and are verified.</p>
+      <p><b>How I worked</b>I set the rules, planned each version and tested it. AI coding tools helped me write the code. It's now on version 18.</p>
+    </div>
+  </div>
 </section>
 
-<section id="education">
-    <h2>Education</h2>
-    <div class="timeline">
-        <div class="timeline-item">
-            <h3>MSc Artificial Intelligence for Business</h3>
-            <p class="date">University of Law, Manchester | Feb 2026 - Feb 2028</p>
-            <p>
-                Focusing on the intersection of AI technologies and business strategy. Dissertation topic: 
-                <strong>The Future of Freelancing in Pakistan</strong> – analyzing AI's impact on the gig economy and digital workforce transformation.
-            </p>
-            <div>
-                <span class="tag">Machine Learning</span>
-                <span class="tag">Business Strategy</span>
-                <span class="tag">AI Implementation</span>
-                <span class="tag">Digital Economics</span>
-            </div>
-        </div>
-        <div class="timeline-item">
-            <h3>MSc Cyber Security Management</h3>
-            <p class="date">University of Law, Manchester | Sept 2022 - Sept 2023</p>
-            <p>
-                Awarded UK RQF Level 7 (master's degree). Advanced study in data security, cyber security for business, 
-                and cloud computing. Developed expertise in implementing security protocols and managing organizational security posture.
-            </p>
-            <div>
-                <span class="tag">Security Audits</span>
-                <span class="tag">Risk Management</span>
-                <span class="tag">Compliance</span>
-                <span class="tag">GDPR</span>
-            </div>
-        </div>
-        <div class="timeline-item">
-            <h3>BS Software Engineering</h3>
-            <p class="date">University of Gujrat, Pakistan | Sept 2017 - Sept 2021</p>
-            <p>
-                UK ENIC Verified: Equivalent to UK Bachelor (Honours) degree (RQF Level 6). Foundation in full-stack development, 
-                software architecture, and engineering principles. Built skills in designing scalable, maintainable systems and modern web technologies.
-            </p>
-            <div>
-                <span class="tag">Full-Stack Development</span>
-                <span class="tag">System Design</span>
-                <span class="tag">Agile Methods</span>
-                <span class="tag">OOP</span>
-            </div>
-        </div>
-        <div class="timeline-item">
-            <h3>HSSC (Intermediate)</h3>
-            <p class="date">BISE Gujranwala, Pakistan | Sept 2015 - Sept 2017</p>
-            <p>
-                UK ENIC Verified: Equivalent to UK GCSE Mathematics (Grade C/4 or above).
-            </p>
-        </div>
+<style>
+.try{background:var(--day-pale)}
+.board{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 48px;margin-top:40px;align-items:start}
+.slot{background:linear-gradient(160deg,#fff4cf,#ffe08a);border:1px solid #d9ab2c;border-radius:12px;padding:22px;position:relative;overflow:hidden}
+.slot svg{position:absolute;right:14px;top:14px}
+.slot strong{display:block;font-size:24px;font-weight:800}
+.slot .place{display:block;margin:4px 0 18px}
+.slot .who{display:block;border:2px dashed var(--gap);color:var(--gap);background:#fff;border-radius:8px;padding:10px 12px;font-weight:600}
+.slot .who.in{border:2px solid var(--night);background:var(--night);color:#fff}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.people button{text-align:left;background:#fff;border:1.5px solid #cdb469;border-radius:10px;padding:14px 16px;min-height:44px;line-height:1.4}
+.people button:hover{border-color:var(--night)}
+.people button[aria-pressed=true]{border-color:var(--night);box-shadow:inset 0 0 0 1.5px var(--night)}
+.people b{display:block;font-weight:600;font-size:18px}
+.checks{list-style:none;margin:20px 0 0;padding:0;border-top:1.5px solid #cdb469}
+.checks li{display:grid;grid-template-columns:28px 130px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid #e2cf94;align-items:center}
+.checks li b{font-weight:600}
+.result{margin-top:18px;font-weight:600;font-size:19px;min-height:3.2em}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.checks li{grid-template-columns:28px minmax(0,1fr)}.checks span{grid-column:2}}
+@media(max-width:460px){.people{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="try pad" aria-labelledby="tryh">
+  <div class="wrap">
+    <h2 id="tryh">Try to fill this shift</h2>
+    <p style="margin-top:14px">Pick an officer. These are the same rules the app applies before it lets anyone onto the rota.</p>
+    <div class="board">
+      <div class="slot">
+        <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><g stroke="#e79f0c" stroke-width="4" stroke-linecap="round"><path d="M27 4v6M27 44v6M4 27h6M44 27h6M11 11l4 4M39 39l4 4M43 11l-4 4M15 39l-4 4"/></g><circle cx="27" cy="27" r="11" fill="#f5b21a"/></svg>
+        <strong>09:00 to 18:00</strong><span class="place">Saturday, Northgate Retail Park</span>
+        <span class="who" id="who">1 vacant</span>
+      </div>
+      <div>
+        <div class="people" id="people"></div>
+        <ul class="checks" id="checks"></ul>
+        <p class="result" id="result" role="status"></p>
+      </div>
     </div>
+  </div>
 </section>
 
-<section id="experience">
-    <h2>Professional Experience</h2>
-    <div class="timeline">
-        <div class="timeline-item">
-            <h3>Cluster Relief Security Officer</h3>
-            <p class="date">OCS Company | Dec 2023 - Present</p>
-            <p>
-                <strong>🏆 Awarded the OCS Star Award</strong> for exceptional vigilance and quick response during a high-priority security incident.
-            </p>
-            <ul style="color: var(--color-text-secondary); margin-left: 1.5rem; margin-top: 0.5rem;">
-                <li>Liaised effectively with law enforcement and emergency services, providing detailed incident reports and high-quality CCTV evidence for investigations</li>
-                <li>Maintained security protocols across multiple Court & Tribunal locations</li>
-                <li>Demonstrated strong security and compliance awareness in high-pressure environments</li>
-            </ul>
-        </div>
-        <div class="timeline-item">
-            <h3>Warehouse Operator</h3>
-            <p class="date">Whistl | Jan 2023 - May 2024</p>
-            <ul style="color: var(--color-text-secondary); margin-left: 1.5rem; margin-top: 0.5rem;">
-                <li>Managed inventory data accuracy and utilized warehouse management software to coordinate shipments</li>
-                <li>Demonstrated strong time management and reliability within a fast-paced environment</li>
-            </ul>
-        </div>
-        <div class="timeline-item">
-            <h3>IT Support Specialist</h3>
-            <p class="date">Nexsys Solutions | Aug 2017 - Aug 2022</p>
-            <ul style="color: var(--color-text-secondary); margin-left: 1.5rem; margin-top: 0.5rem;">
-                <li><strong>Optimized system performance</strong> for over 50 internal users by implementing proactive hardware maintenance and software updates, reducing technical downtime by 15%</li>
-                <li><strong>Successfully migrated company data</strong> to a secure cloud environment, ensuring 100% data integrity and improved remote accessibility</li>
-                <li>Provided technical support, troubleshooting, and system administration</li>
-            </ul>
-        </div>
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 64px;align-items:center;margin-top:48px}
+.proj p{margin-block:14px 0}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue)}
+.beat{background:#eaf0ff;border-radius:12px;padding:26px}
+.beat figcaption{font-size:15px;color:var(--soft);margin-top:14px}
+.beat{margin:0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px}
+.bars i{flex:1;background:var(--blue);border-radius:3px 3px 0 0}
+.bars.flat i{background:#8b99b5}
+.beat b{display:block;font-weight:600;margin:10px 0 18px}
+.beat b:last-of-type{margin-bottom:0}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:72px;border-top:2px solid var(--night);padding-top:40px}
+.more svg{height:96px;width:auto;margin-bottom:18px}
+.more h3{font-size:19px}
+.more p{font-size:16px;line-height:1.5;margin-top:8px}
+.more small{display:block;font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:940px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pad" id="projects">
+  <div class="wrap">
+    <h2>Other things I've made</h2>
+    <div class="proj">
+      <div>
+        <h3>Forensic Academic Auditor</h3>
+        <p>Upload an essay and it looks for signs of machine writing. People vary their sentence length a lot; generated text tends to stay level. It also checks paragraphs against a marking rubric.</p>
+        <p>Python and Streamlit, running its own rules with no paid APIs. Treat the result as a prompt to look closer, never as proof.</p>
+        <div class="links"><a href="https://forensic-academic-auditor-cfcapwa36hyghcsrze8x55.streamlit.app" target="_blank" rel="noopener">Open the app</a><a href="https://github.com/syedraza001/forensic-academic-auditor" target="_blank" rel="noopener">View the code</a></div>
+      </div>
+      <figure class="beat">
+        <div class="bars" id="human" aria-hidden="true"></div><b>Written by a person</b>
+        <div class="bars flat" id="machine" aria-hidden="true"></div><b>Generated text</b>
+        <figcaption>Each bar is one sentence, and height is its length. Example to show the idea, not real results.</figcaption>
+      </figure>
     </div>
+    <div class="more">
+      <article>
+        <svg viewBox="0 0 120 96" aria-hidden="true"><rect x="2" y="10" width="46" height="76" rx="5" fill="#eaf0ff" stroke="#0f2142" stroke-width="2.5"/><path d="M11 26h28M11 38h28M11 50h18" stroke="#0f2142" stroke-width="3" stroke-linecap="round"/><path d="M56 48h18m-7-7 7 7-7 7" fill="none" stroke="#1f4fd8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="48" r="19" fill="#ffd257" stroke="#0f2142" stroke-width="2.5"/><path d="m89 48 6 7 12-13" fill="none" stroke="#0f2142" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>AI adoption business case</h3><p>How a business can use generative AI for admin work without losing control of its data.</p><small>MSc project, in progress</small>
+      </article>
+      <article>
+        <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M8 6v82h106" fill="none" stroke="#0f2142" stroke-width="2.5"/><path d="M14 76c26-3 38-14 52-32S92 18 110 14" fill="none" stroke="#1f4fd8" stroke-width="4" stroke-linecap="round"/><g fill="#ffd257" stroke="#0f2142" stroke-width="2.5"><circle cx="38" cy="68" r="6"/><circle cx="66" cy="44" r="6"/><circle cx="92" cy="21" r="6"/></g></svg>
+        <h3>The future of freelancing in Pakistan</h3><p>Research into remote technical work, outsourcing platforms and what AI does to both.</p><small>MSc dissertation, University of Law</small>
+      </article>
+      <article>
+        <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M6 8h62a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H26L12 60V48H6z" fill="#ffd257" stroke="#0f2142" stroke-width="2.5" stroke-linejoin="round"/><path d="M114 38H56a6 6 0 0 0-6 6v26a6 6 0 0 0 6 6h38l14 12V76h6z" fill="#0f2142"/><path d="M18 22h40M18 34h26" stroke="#0f2142" stroke-width="3" stroke-linecap="round"/><path d="M62 52h38M76 64h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Multilingual team messages</h3><p>Python tools to help teams who work across Urdu, Hindi and English.</p><small>Personal project, in progress</small>
+      </article>
+      <article>
+        <svg viewBox="0 0 120 96" aria-hidden="true"><rect x="3" y="8" width="72" height="54" rx="5" fill="#fff" stroke="#0f2142" stroke-width="2.5"/><path d="M3 22h72" stroke="#0f2142" stroke-width="2.5"/><path d="M14 34h34M14 46h22" stroke="#1f4fd8" stroke-width="3.5" stroke-linecap="round"/><path d="M64 52v28c0 5 11 9 25 9s25-4 25-9V52" fill="#ffd257" stroke="#0f2142" stroke-width="2.5"/><ellipse cx="89" cy="52" rx="25" ry="9" fill="#ffd257" stroke="#0f2142" stroke-width="2.5"/><path d="M64 66c0 5 11 9 25 9s25-4 25-9" fill="none" stroke="#0f2142" stroke-width="2.5"/></svg>
+        <h3>Database web application</h3><p>Object-oriented web app on SQL, with secure logins.</p><small>BS project, University of Gujrat</small>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section id="projects">
-    <h2>Core Projects</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>Strategic AI Integration for Business</h3>
-            <p>
-                <strong>Current Project | University of Law</strong><br>
-                Developing a business case for the ethical implementation of Generative AI tools to automate administrative workflows. 
-                Exploring AI ethics, machine learning applications, and data-driven business strategy.
-            </p>
-            <div>
-                <span class="tag">Generative AI</span>
-                <span class="tag">Business Strategy</span>
-                <span class="tag">AI Ethics</span>
-                <span class="tag">Workflow Automation</span>
-            </div>
-        </div>
-        <div class="card">
-            <h3>Full-Stack Web Development System</h3>
-            <p>
-                <strong>University of Gujrat</strong><br>
-                Developed a database-driven web application utilizing Object-Oriented Programming (OOP) principles and SQL. 
-                Implemented secure user authentication and network protocols to ensure data integrity.
-            </p>
-            <div>
-                <span class="tag">OOP</span>
-                <span class="tag">SQL</span>
-                <span class="tag">Authentication</span>
-                <span class="tag">Network Protocols</span>
-            </div>
-        </div>
-        <div class="card">
-            <h3>MSc Dissertation: The Future of Freelancing in Pakistan</h3>
-            <p>
-                <strong>University of Law</strong><br>
-                Conducted extensive research into the digital economy, focusing on the growth of remote technical services 
-                and global outsourcing platforms. Analyzing AI's impact on the gig economy and digital workforce transformation.
-            </p>
-            <div>
-                <span class="tag">Research</span>
-                <span class="tag">Digital Economy</span>
-                <span class="tag">AI Impact Analysis</span>
-                <span class="tag">Gig Economy</span>
-            </div>
-        </div>
-        <div class="card">
-            <h3>AI-Driven Gig Economy Research</h3>
-            <p>
-                Recent dissertation project analyzing the future of freelancing in Pakistan. Examining how AI tools and platforms 
-                are transforming digital work, remote collaboration, and economic opportunities in emerging markets.
-            </p>
-            <div>
-                <span class="tag">AI Research</span>
-                <span class="tag">Data Analysis</span>
-                <span class="tag">Economic Impact</span>
-                <span class="tag">Digital Transformation</span>
-            </div>
-        </div>
-        <div class="card">
-            <h3>Multilingual AI Communication Tools</h3>
-            <p>
-                Building tools that bridge language barriers in professional settings. Utilizing natural language processing 
-                to enable seamless communication across Urdu, Hindi, and English-speaking teams.
-            </p>
-            <div>
-                <span class="tag">NLP</span>
-                <span class="tag">Multilingual</span>
-                <span class="tag">API Integration</span>
-                <span class="tag">Python</span>
-            </div>
-        </div>
+<style>
+.career{background:#eaf0ff}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:26px;height:16px;border-radius:4px}
+.rota{margin-top:32px;border-top:2px solid var(--night)}
+.years,.rota summary{display:grid;grid-template-columns:300px minmax(0,1fr) 28px;gap:20px;align-items:center}
+.years div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:15px;color:var(--soft);padding-block:10px;font-variant-numeric:tabular-nums}
+.years div span{border-left:1px solid #b5c3e2;padding-left:4px}
+.rota details{border-top:1px solid #b5c3e2}
+.rota summary{list-style:none;cursor:pointer;padding-block:12px;min-height:64px}
+.rota summary::-webkit-details-marker{display:none}
+.rota summary b{display:block;font-weight:600;font-size:18px;line-height:1.25}
+.rota summary small{display:block;line-height:1.4;font-size:15px;color:var(--soft)}
+.track{position:relative;height:34px;background:repeating-linear-gradient(90deg,#b5c3e2 0 1px,transparent 1px calc(100%/12))}
+.track i{position:absolute;top:3px;bottom:3px;border-radius:6px;min-width:12px}
+.work{background:var(--day);border:1.5px solid #c98f08}.study{background:var(--night)}
+.track i.now{border-right:0;border-radius:6px 0 0 6px}
+.rota summary::after{content:"+";font-size:26px;font-weight:500;line-height:1;text-align:center}
+.rota details[open] summary::after{content:"\2013"}
+.rota ul{margin:0 0 20px;padding-left:20px;max-width:76ch}
+.rota li{margin-bottom:5px}
+.star{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center;background:var(--day);border-radius:12px;padding:22px 26px;margin-top:40px}
+.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin-top:28px;font-size:16px}
+.certs b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+@media(max-width:860px){.years{grid-template-columns:minmax(0,1fr)}.years>span{display:none}.years div span:nth-child(even){color:transparent}
+.rota summary{grid-template-columns:minmax(0,1fr) 28px;gap:8px}.track{grid-row:2;grid-column:1/-1;height:26px}.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="career pad" id="career">
+  <div class="wrap">
+    <h2>My career, as a rota</h2>
+    <div class="key"><span><i class="work"></i>Work</span><span><i class="study"></i>Study</span><span style="color:var(--soft)">Open a row for the detail</span></div>
+    <div class="rota" id="rota"></div>
+    <div class="star">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 4 8.500 18.500L60 25 45.500 38.500 49.500 58.500 32 48.500 14.500 58.500 18.500 38.500 4 25l19.500-2.500z" fill="#0f2142"/></svg>
+      <div><h3>OCS Star Award, January 2025</h3><p>For vigilance and a quick response during a high-priority security incident.</p></div>
     </div>
+    <div class="certs">
+      <p><b>Information Security</b>OCS, March 2025</p>
+      <p><b>Cyber Security &amp; Phishing Awareness</b>OCS, March 2025</p>
+      <p><b>IT Support Specialist</b>Coursera, November 2023</p>
+      <p><b>Microsoft Office Specialist</b>Microsoft, December 2018</p>
+    </div>
+  </div>
 </section>
 
-<section id="skills">
-    <h2>Technical Skills</h2>
-    <div class="skills-grid">
-        <div class="skill-category">
-            <h3>AI & Machine Learning</h3>
-            <div class="skill-list">
-                <span class="tag">Python</span>
-                <span class="tag">TensorFlow</span>
-                <span class="tag">Natural Language Processing</span>
-                <span class="tag">Data Analysis</span>
-                <span class="tag">AI Strategy</span>
-            </div>
-        </div>
-        <div class="skill-category">
-            <h3>Software Engineering</h3>
-            <div class="skill-list">
-                <span class="tag">JavaScript</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">Full-Stack Development</span>
-                <span class="tag">System Architecture</span>
-                <span class="tag">API Design</span>
-                <span class="tag">Git</span>
-                <span class="tag">SQL</span>
-                <span class="tag">OOP</span>
-            </div>
-        </div>
-        <div class="skill-category">
-            <h3>IT Support & Administration</h3>
-            <div class="skill-list">
-                <span class="tag">IT Support & Troubleshooting</span>
-                <span class="tag">System Administration</span>
-                <span class="tag">Network Management</span>
-                <span class="tag">Cloud Migration</span>
-                <span class="tag">Windows OS</span>
-                <span class="tag">Microsoft Office</span>
-            </div>
-        </div>
-        <div class="skill-category">
-            <h3>Cybersecurity</h3>
-            <div class="skill-list">
-                <span class="tag">Security Audits</span>
-                <span class="tag">Risk Management</span>
-                <span class="tag">Compliance</span>
-                <span class="tag">GDPR</span>
-                <span class="tag">Phishing Awareness</span>
-                <span class="tag">Information Security</span>
-            </div>
-        </div>
-        <div class="skill-category">
-            <h3>Languages</h3>
-            <div class="skill-list">
-                <span class="tag">English (Fluent)</span>
-                <span class="tag">Urdu (Native)</span>
-                <span class="tag">Punjabi (Fluent)</span>
-            </div>
-        </div>
-    </div>
+<style>
+.grid{width:100%;border-collapse:collapse;margin-top:36px}
+.grid th,.grid td{border-bottom:1px solid var(--line);padding:13px 8px;text-align:center}
+.grid thead th{font-weight:600;font-size:16px;line-height:1.25;vertical-align:bottom;border-bottom:2px solid var(--night)}
+.grid tbody th{text-align:left;font-weight:500;padding-left:0}
+.grid td i{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--day);border:1.5px solid #c98f08;vertical-align:middle}
+.grid td.s i{background:var(--night);border-color:var(--night)}
+@media(max-width:600px){.grid{font-size:15px}.grid thead th{font-size:13px;padding-inline:2px}.grid td{padding-inline:2px}.grid td i{width:16px;height:16px}}
+</style>
+<section class="pad" id="skills">
+  <div class="wrap">
+    <h2>What I can do, and where I've done it</h2>
+    <table class="grid"><thead><tr><th><span style="position:absolute;clip-path:inset(50%)">Skill</span></th><th>Operations<br>now</th><th>Court<br>security</th><th>IT<br>support</th><th>Study and<br>projects</th></tr></thead><tbody id="skillrows"></tbody></table>
+    <p style="margin-top:24px">I speak English and Punjabi fluently, and Urdu is my first language.</p>
+  </div>
 </section>
 
-<section id="certifications">
-    <h2>Certifications & Achievements</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>🏆 Star Award Recipient</h3>
-            <p class="date">OCS | January 2025</p>
-            <p>Recognized for exceptional vigilance and quick response during a high-priority security incident.</p>
-        </div>
-        <div class="card">
-            <h3>🔒 Information Security Certification</h3>
-            <p class="date">OCS | March 2025</p>
-            <p>Comprehensive training in information security protocols and best practices.</p>
-        </div>
-        <div class="card">
-            <h3>🛡️ Cyber Security & Phishing Awareness</h3>
-            <p class="date">OCS | March 2025</p>
-            <p>Certified in cyber security fundamentals and phishing attack prevention.</p>
-        </div>
-        <div class="card">
-            <h3>💻 IT Support Specialist Certification</h3>
-            <p class="date">Coursera | November 2023</p>
-            <p>Professional certification in IT support, troubleshooting, and system administration.</p>
-        </div>
-        <div class="card">
-            <h3>📊 Microsoft Office Specialist</h3>
-            <p class="date">Microsoft | December 2018</p>
-            <p>Certified proficiency in Microsoft Office Suite applications.</p>
-        </div>
+<style>
+.night{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.night .moon{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(30vw,300px)}
+.night .wrap{position:relative}
+.night h2{max-width:15ch}
+.ways{display:flex;flex-direction:column;align-items:flex-start;margin-top:26px;font-size:clamp(18px,2.4vw,23px)}
+.ways a{display:inline-flex;align-items:center;min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.night footer{margin-top:56px;font-size:15px;color:#a9b8d6}
+.night :focus-visible,.soft :focus-visible{outline-color:var(--day)}
+@media(max-width:700px){.night .moon{top:90px;right:-30px;transform:none;width:130px}.night h2{max-width:9ch}}
+</style>
+<section class="night pad" id="contact">
+  <svg class="moon" viewBox="0 0 300 300" aria-hidden="true"><path d="M200 40a115 115 0 1 0 62 170A95 95 0 0 1 200 40z" fill="#ffd257"/><g fill="#fff"><circle cx="236" cy="96" r="4"/><circle cx="270" cy="52" r="3"/><circle cx="214" cy="146" r="3"/><circle cx="282" cy="140" r="2.500"/></g></svg>
+  <div class="wrap">
+    <h2>Day or night, get in touch</h2>
+    <p style="margin-top:16px;max-width:44ch">Happy to talk about operations, IT, or building something like this for your team.</p>
+    <div class="ways">
+      <a href="mailto:syedhashimrazagee@gmail.com">syedhashimrazagee@gmail.com</a>
+      <a href="tel:+447778537120">07778 537120</a>
+      <a href="https://www.linkedin.com/in/syedraza001/" target="_blank" rel="noopener">linkedin.com/in/syedraza001</a>
+      <a href="https://github.com/syedraza001" target="_blank" rel="noopener">github.com/syedraza001</a>
     </div>
+    <footer>Syed Hashim Raza, Manchester, 2026</footer>
+  </div>
 </section>
-
-<section id="contact">
-    <h2>Get in Touch</h2>
-    <div class="contact-info">
-        <a href="mailto:syedhashimrazagee@gmail.com" class="contact-item">
-            <span>📧</span>
-            <span>syedhashimrazagee@gmail.com</span>
-        </a>
-        <a href="tel:07778537120" class="contact-item">
-            <span>📱</span>
-            <span>07778 537120</span>
-        </a>
-        <span class="contact-item">
-            <span>📍</span>
-            <span>Manchester, UK</span>
-        </span>
-        <a href="https://www.linkedin.com/in/syedraza001/" target="_blank" rel="noopener noreferrer" class="contact-item">
-            <span>💼</span>
-            <span>LinkedIn Profile</span>
-        </a>
-    </div>
-    <div style="text-align: center; margin-top: var(--space-48);">
-        <p style="color: var(--color-text-secondary); margin-bottom: var(--space-24);">
-            Open to collaboration on AI projects, software development, and security consulting opportunities.
-        </p>
-        <a href="mailto:syedhashimrazagee@gmail.com" class="btn btn-primary">Send Message</a>
-    </div>
-</section>
-
-<footer>
-    <p>&copy; 2026 Syed Hashim Raza. All rights reserved.</p>
-    <p style="margin-top: var(--space-8);">Built with passion for AI, security, and innovation.</p>
-</footer>
 
 <script>
-function toggleMenu() {
-    const menu = document.getElementById('navMenu');
-    menu.classList.toggle('active');
-}
+{
+const $=id=>document.getElementById(id);
 
-function closeMenu() {
-    const menu = document.getElementById('navMenu');
-    menu.classList.remove('active');
-}
+/* App screens */
+const shots=[
+ ['roster','Weekly rota with yellow day shifts, navy night shifts and red vacant slots','Day shifts are sunlit, night shifts are moonlit, and anything red still needs an officer. One click writes the message to send out for cover.'],
+ ['dashboard','Today screen with positions filled, officers on shift by hour and licence expiry dates','The first thing I open. It says how many positions are still empty today, when the gap starts, and whose licence is running out.'],
+ ['staff','Staff directory with verification and compliance status for each officer','Everyone on the books with their role, area and whether they can be put on a shift right now.'],
+ ['attendance','Attendance screen listing finished shifts that need approval','When a shift ends it moves itself into the approval queue. Only approved hours reach the timesheets.']];
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=i=>{tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1});
+ const [f,alt,cap]=shots[i];$('shot').src='assets/'+f+'.webp';$('shot').alt=alt;$('cap').textContent=cap;$('view').setAttribute('aria-labelledby','t'+i)};
+tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+4)%4;show(n);tabs[n].focus()}}});
 
-document.querySelectorAll('nav a').forEach(link => {
-    link.addEventListener('click', function() {
-        document.querySelectorAll('nav a').forEach(a => a.style.background = 'none');
-        this.style.background = 'rgba(50, 184, 198, 0.15)';
-    });
-});
+/* Shift checker: hard blocks can't be overridden, a short rest needs a written reason */
+const people=[
+ {n:'Dana Prescott',d:'Off since Thursday',c:[[0,'Licence','SIA licence expired last week'],[1,'Clashes','Free all day'],[1,'Rest','Well over 11 hours']],r:'Blocked. An expired licence can\'t be overridden by anyone.'},
+ {n:'Isaac Rowe',d:'Finished nights at 06:00 today',c:[[1,'Licence','Valid'],[1,'Clashes','No overlap'],[0,'Rest','3 hours, and the minimum is 11']],r:'Blocked, unless a manager gives a written reason. That reason is kept in the change history.'},
+ {n:'Amara Fielding',d:'On another site today',c:[[1,'Licence','Valid'],[0,'Clashes','Canal Street Offices, 07:00 to 19:00'],[1,'Rest','No short gaps']],r:'Blocked. She\'s already on shift somewhere else.'},
+ {n:'Elliot Vance',d:'Finished yesterday at 18:00',c:[[1,'Licence','Valid'],[1,'Clashes','Free all day'],[1,'Rest','15 hours']],r:'Assigned. The shift is now 1 of 1 filled.',ok:1}];
+const mark=ok=>ok?'<svg width="24" height="24" role="img" aria-label="Pass"><circle cx="12" cy="12" r="12" fill="#146c43"/><path d="m6.500 12.500 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.600"/></svg>':'<svg width="24" height="24" role="img" aria-label="Fail"><circle cx="12" cy="12" r="12" fill="#c62f42"/><path d="m7.500 7.500 9 9m0-9-9 9" stroke="#fff" stroke-width="2.600"/></svg>';
+$('people').innerHTML=people.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><b>${p.n}</b>${p.d}</button>`).join('');
+const pick=i=>{const p=people[i];
+ document.querySelectorAll('#people button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ $('checks').innerHTML=p.c.map(([ok,a,b])=>`<li>${mark(ok)}<b>${a}</b><span>${b}</span></li>`).join('');
+ $('result').textContent=p.r;$('result').style.color=p.ok?'var(--ok)':'var(--gap)';
+ $('who').textContent=p.ok?p.n:'1 vacant';$('who').classList.toggle('in',!!p.ok)};
+$('people').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+pick(1);
+
+/* Sentence length example */
+const bars=(id,a)=>$(id).innerHTML=a.map(h=>`<i style="height:${h}%"></i>`).join('');
+bars('human',[34,88,18,52,100,12,64,28,76,20,46,92,16,58]);
+bars('machine',[60,66,58,64,70,62,60,68,63,59,66,61,65,62]);
+
+/* Career rota, 2017 to 2028. Dates are [year, month]. now = still going */
+const Y0=2017,Y1=2029,pos=(y,m)=>(y+(m-1)/12-Y0)/(Y1-Y0)*100;
+const rows=[
+ ['work','IT & Operations Manager','Facilities management company, part-time hybrid, Dec 2026 to now',[2026,12],[2027,1],['Meet clients, take down their requirements and solve problems with their service','Hold staff meetings, including disciplinary meetings','Look after shift cover, staff records, licence tracking and attendance','Built and maintain the operations software shown above','Look after IT, backups and data security'],1],
+ ['study','MSc Artificial Intelligence for Business','University of Law, Manchester, Feb 2026 to 2028',[2026,2],[2028,3],['Machine learning, business strategy and how to bring AI into a company responsibly']],
+ ['work','Court & Tribunal Security Officer','OCS, for HMCTS, Dec 2023 to now',[2023,12],[2027,1],['Security across 8+ court and tribunal sites, with 50+ incident reports','Set up and look after 10+ mobile devices and 100+ access fobs','Work with police and emergency services, and supply CCTV evidence'],1],
+ ['work','Warehouse Operator','Whistl, Jan 2023 to May 2024',[2023,1],[2024,6],['Kept stock records for 5,000+ items at 98% accuracy','Processed 1,000+ parcels a day on the warehouse system']],
+ ['study','MSc Cyber Security Management','University of Law, Manchester, 2022 to 2023',[2022,9],[2023,10],['Data security, cyber security for business and cloud computing']],
+ ['work','IT Support Specialist','Nexsys Solutions, Aug 2017 to Aug 2022',[2017,8],[2022,9],['Supported 50+ users and cut downtime by 15% through planned maintenance','Moved company data to the cloud with nothing lost']],
+ ['study','BS Software Engineering','University of Gujrat, 2017 to 2021',[2017,9],[2021,10],['Verified by UK ENIC as equal to a UK honours degree']]];
+$('rota').innerHTML='<div class="years"><span></span><div aria-hidden="true">'+Array.from({length:12},(_,i)=>`<span>${Y0+i}</span>`).join('')+'</div></div>'+
+ rows.map(([k,t,s,a,b,l,now],i)=>{const x=pos(...a),w=pos(...b)-x;return `<details${i?'':' open'}><summary><span><b>${t.replace('&','&amp;')}</b><small>${s}</small></span><span class="track"><i class="${k}${now?' now':''}" style="left:${x}%;width:${w}%"></i></span></summary><ul>${l.map(q=>`<li>${q}</li>`).join('')}</ul></details>`}).join('');
+
+/* Skills: operations now, court security, IT support, study and projects */
+const sk=[['Client meetings and requirements',1,0,0,0],['Staff and disciplinary meetings',1,0,0,0],['Rotas and shift cover',1,0,0,0],['Licence and right to work tracking',1,0,0,0],['Incident reports and CCTV evidence',0,1,0,0],['Devices and access control',0,1,1,0],['IT support and system administration',1,0,1,0],['Cloud migration',0,0,1,0],['Data protection and cyber security',1,1,0,1],['Python, SQL and JavaScript',1,0,0,1],['Putting AI to work in a business',1,0,0,1]];
+$('skillrows').innerHTML=sk.map(([n,...v])=>`<tr><th scope="row">${n}</th>${v.map((x,i)=>`<td class="${i===3?'s':''}">${x?'<i role="img" aria-label="Yes"></i>':''}</td>`).join('')}</tr>`).join('');
+}
 </script>
-
 </body>
 </html>
