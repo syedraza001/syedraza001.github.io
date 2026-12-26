@@ -10,13 +10,13 @@
 <meta property="og:description" content="I run the operation, and I built the software behind it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://syedraza001.github.io/">
-<meta property="og:image" content="https://syedraza001.github.io/assets/share.png">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://syedraza001.github.io/share.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:Fira;font-weight:400;src:url(assets/fira-400.woff) format("woff");font-display:swap}
-@font-face{font-family:Fira;font-weight:500;src:url(assets/fira-500.woff) format("woff");font-display:swap}
-@font-face{font-family:Fira;font-weight:600;src:url(assets/fira-600.woff) format("woff");font-display:swap}
-@font-face{font-family:Fira;font-weight:800;src:url(assets/fira-800.woff) format("woff");font-display:swap}
+@font-face{font-family:Fira;font-weight:400;src:url(fira-400.woff) format("woff");font-display:swap}
+@font-face{font-family:Fira;font-weight:500;src:url(fira-500.woff) format("woff");font-display:swap}
+@font-face{font-family:Fira;font-weight:600;src:url(fira-600.woff) format("woff");font-display:swap}
+@font-face{font-family:Fira;font-weight:800;src:url(fira-800.woff) format("woff");font-display:swap}
 /* Day shift = yellow, night shift = navy, same as the rota in the app */
 :root{color-scheme:light;--day:#ffd257;--day-pale:#fff1c4;--night:#0f2142;--night-2:#1d3868;--blue:#1f4fd8;--gap:#c62f42;--ok:#146c43;--paper:#fff;--line:#d5dbe6;--soft:#54617a}
 *{box-sizing:border-box;min-width:0}
@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="acts"><a class="btn" href="#software">See the software</a><a class="btn line" href="https://www.linkedin.com/in/syedraza001/" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
   </div>
-  <div class="wrap screen"><img src="assets/dashboard.webp" width="2016" height="1260" alt="The Today screen of the operations app: positions filled today, officers on shift by hour, and licences running out"></div>
+  <div class="wrap screen"><img src="dashboard.webp" width="2016" height="1260" alt="The Today screen of the operations app: positions filled today, officers on shift by hour, and licences running out"></div>
 </header>
 
 <style>
@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button role="tab" id="t3" aria-controls="view" aria-selected="false" tabindex="-1">Attendance</button>
     </div>
     <figure class="view" id="view" role="tabpanel" aria-labelledby="t0">
-      <img id="shot" src="assets/roster.webp" width="2016" height="1260" alt="Weekly rota with yellow day shifts, navy night shifts and red vacant slots">
+      <img id="shot" src="roster.webp" width="2016" height="1260" alt="Weekly rota with yellow day shifts, navy night shifts and red vacant slots">
       <figcaption id="cap">Day shifts are sunlit, night shifts are moonlit, and anything red still needs an officer. One click writes the message to send out for cover.</figcaption>
     </figure>
     <p class="note">These are real screens from the app. The people, sites and shifts in them are made up.</p>
@@ -323,7 +323,7 @@ const shots=[
  ['attendance','Attendance screen listing finished shifts that need approval','When a shift ends it moves itself into the approval queue. Only approved hours reach the timesheets.']];
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const show=i=>{tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1});
- const [f,alt,cap]=shots[i];$('shot').src='assets/'+f+'.webp';$('shot').alt=alt;$('cap').textContent=cap;$('view').setAttribute('aria-labelledby','t'+i)};
+ const [f,alt,cap]=shots[i];$('shot').src=''+f+'.webp';$('shot').alt=alt;$('cap').textContent=cap;$('view').setAttribute('aria-labelledby','t'+i)};
 tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+4)%4;show(n);tabs[n].focus()}}});
 
 /* Shift checker: hard blocks can't be overridden, a short rest needs a written reason */
