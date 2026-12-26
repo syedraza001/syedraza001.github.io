@@ -1,2 +1,2 @@
 # syedraza001.github.io
-Professional Portfolio - AI &amp; Software Engineering
+Portfolio of Syed Hashim Raza, IT & Operations Manager
